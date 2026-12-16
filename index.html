@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>College Admission Prediction System</title>
+
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="mainNavbar">
+  <div class="container">
+    <!-- Brand Logo -->
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+      <div class="brand-icon">
+        <i class="fas fa-graduation-cap"></i>
+      </div>
+      <div>
+        <span class="brand-title">CollegeAdmit</span>
+        <small class="d-block brand-sub">Prediction System</small>
+      </div>
+    </a>
+
+    <!-- Toggle button for mobile -->
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Nav Links -->
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item">
+          <a class="nav-link active" href="index.html"><i class="fas fa-home me-1"></i>Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="register.php"><i class="fas fa-user-plus me-1"></i>Register</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#about"><i class="fas fa-info-circle me-1"></i>About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#contact"><i class="fas fa-envelope me-1"></i>Contact</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link nav-admin-btn" href="admin.php">
+            <i class="fas fa-shield-alt me-1"></i>Admin
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== HERO SECTION ===================== -->
+<section class="hero-section" id="home">
+  <div class="hero-overlay"></div>
+  <div class="container position-relative z-2">
+    <div class="row min-vh-100 align-items-center py-5">
+      <div class="col-lg-7">
+        <!-- Badge -->
+        <div class="hero-badge mb-3">
+          <i class="fas fa-star me-2"></i>AI-Powered Admission Prediction
+        </div>
+        <!-- Headline -->
+        <h1 class="hero-title mb-4">
+          Find Your <span class="text-highlight">Perfect Department</span><br/>
+          with Smart Cutoff Prediction
+        </h1>
+        <p class="hero-subtitle mb-5">
+          Enter your Maths, Physics, and Chemistry marks. Our intelligent system will calculate your cutoff score and instantly allot you to the best-fit engineering department.
+        </p>
+        <!-- CTA Buttons -->
+        <div class="d-flex flex-wrap gap-3">
+          <a href="register.php" class="btn btn-hero-primary">
+            <i class="fas fa-rocket me-2"></i>Apply for Admission
+          </a>
+          <a href="#about" class="btn btn-hero-outline">
+            <i class="fas fa-info-circle me-2"></i>Learn More
+          </a>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="hero-stats mt-5">
+          <div class="hero-stat">
+            <span class="stat-number">5</span>
+            <span class="stat-label">Departments</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="stat-number">200</span>
+            <span class="stat-label">Max Cutoff</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Accurate</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Image Card -->
+      <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+        <div class="hero-info-card">
+          <div class="hero-info-card-header">
+            <i class="fas fa-calculator me-2"></i>Cutoff Formula
+          </div>
+          <div class="hero-info-card-body">
+            <div class="formula-display">
+              Cutoff = Maths + <span>Phy</span>/2 + <span>Chem</span>/2
+            </div>
+            <hr class="my-3 opacity-25"/>
+            <p class="text-white-50 small mb-3">Department Allotment</p>
+            <div class="dept-rule"><span class="rule-badge cse">CSE</span><span class="rule-text">Cutoff &gt; 190</span></div>
+            <div class="dept-rule"><span class="rule-badge it">IT</span><span class="rule-text">180 – 189</span></div>
+            <div class="dept-rule"><span class="rule-badge ece">ECE</span><span class="rule-text">170 – 179</span></div>
+            <div class="dept-rule"><span class="rule-badge eee">EEE</span><span class="rule-text">160 – 169</span></div>
+            <div class="dept-rule"><span class="rule-badge civil">Civil</span><span class="rule-text">Below 160</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator">
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- ===================== FEATURES SECTION ===================== -->
+<section class="section-features py-6" id="features">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-overline">Why Choose Us</span>
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-subtitle">Three simple steps from registration to department allotment</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="feature-card text-center">
+          <div class="feature-icon-wrap blue">
+            <i class="fas fa-file-alt"></i>
+          </div>
+          <h5 class="feature-title">1. Fill Registration Form</h5>
+          <p class="feature-text">Enter your personal details, contact information, and academic marks for Maths, Physics, and Chemistry.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card text-center">
+          <div class="feature-icon-wrap indigo">
+            <i class="fas fa-calculator"></i>
+          </div>
+          <h5 class="feature-title">2. Cutoff Calculated</h5>
+          <p class="feature-text">The system automatically computes your cutoff using the standard formula: Maths + Physics/2 + Chemistry/2.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card text-center">
+          <div class="feature-icon-wrap green">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h5 class="feature-title">3. Department Allotted</h5>
+          <p class="feature-text">Based on your cutoff, you're instantly allotted to the best-matching department with your admission status.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DEPARTMENTS SECTION ===================== -->
+<section class="section-depts py-6 bg-light-blue" id="departments">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-overline">Branches</span>
+      <h2 class="section-title">Available Departments</h2>
+      <p class="section-subtitle">Five engineering branches with clearly defined cutoff criteria</p>
+    </div>
+    <div class="row g-4">
+      <!-- CSE -->
+      <div class="col-lg col-md-6">
+        <div class="dept-card dept-cse">
+          <div class="dept-card-icon"><i class="fas fa-laptop-code"></i></div>
+          <h6 class="dept-name">Computer Science</h6>
+          <div class="dept-cutoff">Cutoff &gt; 190</div>
+          <p class="dept-desc">AI, software development, data science, and algorithms.</p>
+        </div>
+      </div>
+      <!-- IT -->
+      <div class="col-lg col-md-6">
+        <div class="dept-card dept-it">
+          <div class="dept-card-icon"><i class="fas fa-network-wired"></i></div>
+          <h6 class="dept-name">Information Technology</h6>
+          <div class="dept-cutoff">180 – 189</div>
+          <p class="dept-desc">Networking, cybersecurity, databases, and web tech.</p>
+        </div>
+      </div>
+      <!-- ECE -->
+      <div class="col-lg col-md-6">
+        <div class="dept-card dept-ece">
+          <div class="dept-card-icon"><i class="fas fa-microchip"></i></div>
+          <h6 class="dept-name">Electronics & Comm.</h6>
+          <div class="dept-cutoff">170 – 179</div>
+          <p class="dept-desc">Embedded systems, VLSI, signal processing.</p>
+        </div>
+      </div>
+      <!-- EEE -->
+      <div class="col-lg col-md-6">
+        <div class="dept-card dept-eee">
+          <div class="dept-card-icon"><i class="fas fa-bolt"></i></div>
+          <h6 class="dept-name">Electrical & Electronics</h6>
+          <div class="dept-cutoff">160 – 169</div>
+          <p class="dept-desc">Power systems, control engineering, and machines.</p>
+        </div>
+      </div>
+      <!-- Civil -->
+      <div class="col-lg col-md-6">
+        <div class="dept-card dept-civil">
+          <div class="dept-card-icon"><i class="fas fa-hard-hat"></i></div>
+          <h6 class="dept-name">Civil Engineering</h6>
+          <div class="dept-cutoff">Below 160</div>
+          <p class="dept-desc">Structural design, construction, and urban planning.</p>
+        </div>
+      </div>
+    </div>
+    <!-- CTA -->
+    <div class="text-center mt-5">
+      <a href="register.php" class="btn btn-primary-custom btn-lg px-5">
+        <i class="fas fa-paper-plane me-2"></i>Register Now — It's Free
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT SECTION ===================== -->
+<section class="section-about py-6" id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="section-overline">About the System</span>
+        <h2 class="section-title text-start">Transparent &amp; Accurate Admission Prediction</h2>
+        <p class="text-muted mt-3">The College Admission Prediction System is designed to bring complete transparency to the engineering admissions process. Students enter their marks once and instantly receive a fair, formula-based department allotment — no guesswork, no delays.</p>
+        <ul class="about-list mt-4">
+          <li><i class="fas fa-check-circle text-primary me-2"></i>Instant cutoff computation with standard formula</li>
+          <li><i class="fas fa-check-circle text-primary me-2"></i>Fair and merit-based department allotment</li>
+          <li><i class="fas fa-check-circle text-primary me-2"></i>Secure MySQL database storage</li>
+          <li><i class="fas fa-check-circle text-primary me-2"></i>Admin dashboard with full student management</li>
+          <li><i class="fas fa-check-circle text-primary me-2"></i>Mobile-responsive, modern Bootstrap UI</li>
+        </ul>
+        <a href="register.php" class="btn btn-primary-custom mt-4">
+          <i class="fas fa-user-plus me-2"></i>Start Application
+        </a>
+      </div>
+      <div class="col-lg-6">
+        <div class="about-card-grid">
+          <div class="about-stat-card blue">
+            <i class="fas fa-users fa-2x mb-3"></i>
+            <h3>500+</h3>
+            <p>Students Registered</p>
+          </div>
+          <div class="about-stat-card indigo">
+            <i class="fas fa-university fa-2x mb-3"></i>
+            <h3>5</h3>
+            <p>Departments</p>
+          </div>
+          <div class="about-stat-card green">
+            <i class="fas fa-chart-line fa-2x mb-3"></i>
+            <h3>100%</h3>
+            <p>Accuracy Rate</p>
+          </div>
+          <div class="about-stat-card amber">
+            <i class="fas fa-clock fa-2x mb-3"></i>
+            <h3>&lt;1s</h3>
+            <p>Result Time</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT SECTION ===================== -->
+<section class="section-contact py-6 bg-light-blue" id="contact">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-overline">Get in Touch</span>
+      <h2 class="section-title">Contact &amp; Support</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-4">
+        <div class="contact-card text-center">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <h6 class="mt-3 fw-600">Address</h6>
+          <p class="text-muted small">123 College Road, Chennai,<br/>Tamil Nadu – 600001</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="contact-card text-center">
+          <div class="contact-icon"><i class="fas fa-phone"></i></div>
+          <h6 class="mt-3 fw-600">Phone</h6>
+          <p class="text-muted small">+91 98765 43210<br/>+91 87654 32109</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="contact-card text-center">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <h6 class="mt-3 fw-600">Email</h6>
+          <p class="text-muted small">admission@college.edu<br/>admin@college.edu</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4 py-5">
+      <!-- Brand -->
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div>
+            <span class="brand-title text-white">CollegeAdmit</span>
+            <small class="d-block text-white-50" style="font-size:0.7rem;letter-spacing:.05em;text-transform:uppercase">Prediction System</small>
+          </div>
+        </div>
+        <p class="text-white-50 small">An intelligent admission prediction system helping students discover their ideal engineering department through transparent, formula-based cutoff scoring.</p>
+        <div class="social-links mt-3">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <!-- Quick Links -->
+      <div class="col-lg-2 col-6">
+        <h6 class="footer-heading">Quick Links</h6>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="register.php">Register</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="admin.php">Admin</a></li>
+        </ul>
+      </div>
+      <!-- Departments -->
+      <div class="col-lg-2 col-6">
+        <h6 class="footer-heading">Departments</h6>
+        <ul class="footer-links">
+          <li><a href="#">CSE — &gt;190</a></li>
+          <li><a href="#">IT — 180–189</a></li>
+          <li><a href="#">ECE — 170–179</a></li>
+          <li><a href="#">EEE — 160–169</a></li>
+          <li><a href="#">Civil — &lt;160</a></li>
+        </ul>
+      </div>
+      <!-- Contact -->
+      <div class="col-lg-4">
+        <h6 class="footer-heading">Contact Info</h6>
+        <ul class="footer-contact-list">
+          <li><i class="fas fa-map-marker-alt"></i>123 College Road, Chennai, TN</li>
+          <li><i class="fas fa-phone"></i>+91 98765 43210</li>
+          <li><i class="fas fa-envelope"></i>admission@college.edu</li>
+          <li><i class="fas fa-clock"></i>Mon–Sat: 9:00 AM – 5:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center py-3">
+      <p class="mb-0 text-white-50 small">© 2025 College Admission Prediction System. All rights reserved.</p>
+      <p class="mb-0 text-white-50 small">Built with <i class="fas fa-heart text-danger mx-1"></i>using PHP, MySQL &amp; Bootstrap</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Navbar scroll effect -->
+<script>
+  window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('mainNavbar');
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+</script>
+
+</body>
+</html>
